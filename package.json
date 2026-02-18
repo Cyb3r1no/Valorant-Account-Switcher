@@ -1,6 +1,8 @@
 {
-  "name": "my-project",
+  "name": "valo-switcher",
   "version": "0.1.0",
+  "description": "Desktop application for managing and switching between multiple Riot/Valorant accounts",
+  "author": "ValoSwitcher",
   "private": true,
   "main": "electron/main.mjs",
   "scripts": {
@@ -8,14 +10,15 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "clean": "node -e \"const fs=require('fs');['.next','dist','build'].forEach(d=>{try{fs.rmSync(d,{recursive:true,force:true});console.log('Removed',d)}catch{}})\"",
     "login:test": "node ./scripts/login-test.mjs",
     "timing:benchmark": "node ./scripts/timing-benchmark.mjs",
     "electron:dev": "concurrently -k \"next dev -p 3000\" \"wait-on http://localhost:3000 && electron .\"",
     "electron:gen-icons": "node ./scripts/electron/generate-icons.mjs",
     "electron:prepare": "npm run electron:gen-icons && npm run build && node ./scripts/electron/prepare-next-standalone.mjs",
-    "electron:dist": "npm run electron:prepare && electron-builder --config electron-builder.json --win",
-    "electron:dist:portable": "npm run electron:prepare && electron-builder --config electron-builder.json --win portable",
-    "electron:dist:nsis": "npm run electron:prepare && electron-builder --config electron-builder.json --win nsis"
+    "electron:dist": "npm run clean && npm run electron:prepare && electron-builder --config electron-builder.json --win",
+    "electron:dist:portable": "npm run clean && npm run electron:prepare && electron-builder --config electron-builder.json --win portable",
+    "electron:dist:nsis": "npm run clean && npm run electron:prepare && electron-builder --config electron-builder.json --win nsis"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",

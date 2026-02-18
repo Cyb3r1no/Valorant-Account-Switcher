@@ -3,41 +3,64 @@
   "productName": "Valorant Account Switcher",
   "directories": {
     "output": "dist",
-    "buildResources": "public"
+    "buildResources": "build"
   },
   "files": [
     "electron/**",
-    "app/**",
-    "components/**",
-    "hooks/**",
-    "lib/**",
-    "public/**",
-    "styles/**",
-    "next.config.mjs",
-    "package.json"
+    "package.json",
+    "!node_modules",
+    "!app",
+    "!components",
+    "!hooks",
+    "!lib",
+    "!public",
+    "!scripts",
+    "!docs",
+    "!.next",
+    "!dist",
+    "!**/*.log",
+    "!**/logs",
+    "!**/.cache"
   ],
   "extraResources": [
     {
       "from": ".next/standalone",
-      "to": "next"
+      "to": "next",
+      "filter": [
+        "**/*",
+        "!**/node_modules/.cache/**",
+        "!**/.next/cache/**",
+        "!**/docs/**",
+        "!**/scripts/**",
+        "!**/*.log",
+        "!**/logs/**",
+        "!**/*.md",
+        "!**/pnpm-lock.yaml",
+        "!**/package-lock.json"
+      ]
     }
   ],
   "asar": true,
-  "asarUnpack": [
-    "**/.next/**",
-    "**/next/**",
-    "**/public/**"
-  ],
+  "compression": "maximum",
   "win": {
     "target": [
-      "nsis",
-      "portable"
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
     ],
-    "icon": "public/icon.ico"
+    "icon": "build/icon.ico"
   },
   "nsis": {
     "oneClick": false,
     "perMachine": false,
     "allowToChangeInstallationDirectory": true
+  },
+  "portable": {
+    "artifactName": "${productName} Portable ${version}.${ext}"
   }
 }
