@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Next.js build outputs
+.next/
+out/
+
+# Electron build outputs
+dist/
+release/
+build/
+
+# Environment files
+.env*
+
+# Logs
+logs/
+*.log
+
+# Local data (secrets)
+accounts.txt
+accounts.txt.*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Windows artifacts
+*.Zone.Identifier
+
+# v0 runtime files
+__v0_runtime_loader.js
+__v0_devtools.tsx
+__v0_jsx-dev-runtime.ts
+
+# Backup files
+switcher-backups/

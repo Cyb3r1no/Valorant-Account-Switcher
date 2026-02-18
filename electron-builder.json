@@ -1,0 +1,43 @@
+{
+  "appId": "com.valo.switcher",
+  "productName": "Valorant Account Switcher",
+  "directories": {
+    "output": "dist",
+    "buildResources": "public"
+  },
+  "files": [
+    "electron/**",
+    "app/**",
+    "components/**",
+    "hooks/**",
+    "lib/**",
+    "public/**",
+    "styles/**",
+    "next.config.mjs",
+    "package.json"
+  ],
+  "extraResources": [
+    {
+      "from": ".next/standalone",
+      "to": "next"
+    }
+  ],
+  "asar": true,
+  "asarUnpack": [
+    "**/.next/**",
+    "**/next/**",
+    "**/public/**"
+  ],
+  "win": {
+    "target": [
+      "nsis",
+      "portable"
+    ],
+    "icon": "public/icon.ico"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true
+  }
+}
