@@ -6,13 +6,13 @@
     "buildResources": "build"
   },
   "files": [
-    "electron/**",
+    "electron/**/*",
+    "lib/**/*",
     "package.json",
     "!node_modules",
     "!app",
     "!components",
     "!hooks",
-    "!lib",
     "!public",
     "!scripts",
     "!docs",
@@ -37,6 +37,14 @@
         "!**/*.md",
         "!**/pnpm-lock.yaml",
         "!**/package-lock.json"
+      ]
+    },
+    {
+      "from": "scripts",
+      "to": "scripts",
+      "filter": [
+        "**/*.mjs",
+        "!electron/**"
       ]
     }
   ],

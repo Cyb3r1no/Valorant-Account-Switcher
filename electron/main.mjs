@@ -3,6 +3,13 @@ import path from 'node:path'
 import fs from 'node:fs'
 import http from 'node:http'
 import { spawn } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
+
+// Import elevation flag for detection (no forced elevation at startup)
+import { ELEVATION_FLAG } from '../lib/elevation.mjs'
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
 
 const isDev = !app.isPackaged
 
@@ -180,6 +187,18 @@ app.on('before-quit', () => {
 
 app.whenReady().then(async () => {
   try {
+    // Check if we're running with the elevation flag (we were relaunched elevated)
+    const wasElevated = process.argv.includes(ELEVATION_FLAG)
+    
+    if (wasElevated) {
+      console.log('[MAIN] Running with elevated privileges (--elevated flag)')
+    } else {
+      // No forced elevation at startup - let injection fail first, then offer elevation
+      // This avoids unnecessary UAC prompts when Riot isn't running as admin
+      console.log('[MAIN] Running without forced elevation')
+      console.log('[MAIN] Elevation will be requested only if input injection fails due to IL mismatch')
+    }
+    
     await createMainWindow()
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err)

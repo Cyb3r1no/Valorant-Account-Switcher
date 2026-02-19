@@ -27,6 +27,7 @@ Thumbs.db
 
 # Windows artifacts
 *.Zone.Identifier
+nul
 
 # v0 runtime files
 __v0_runtime_loader.js
